@@ -1,0 +1,14 @@
+{
+    "name": "matjari/shipping",
+    "description": "Matjari Shipping - Iraqi shipping zones for governorates",
+    "type": "package",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {"Matjari\\Shipping\\": "src/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Matjari\\Shipping\\Providers\\MatjariShippingServiceProvider"]
+        }
+    }
+}

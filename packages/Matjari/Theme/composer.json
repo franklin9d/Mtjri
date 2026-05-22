@@ -1,0 +1,14 @@
+{
+    "name": "matjari/theme",
+    "description": "Matjari Theme - RTL Arabic theme for Bagisto",
+    "type": "package",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {"Matjari\\Theme\\": "src/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Matjari\\Theme\\Providers\\MatjariThemeServiceProvider"]
+        }
+    }
+}

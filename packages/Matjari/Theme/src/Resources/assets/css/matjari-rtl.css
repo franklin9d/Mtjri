@@ -1,0 +1,819 @@
+/* ============================================
+   متجري | Matjari - الستايل الرئيسي RTL
+   ============================================
+   - خط Cairo للنصوص العربية
+   - ألوان: أخضر زمردي + ذهبي + أسود
+   - دعم RTL كامل
+   - Mobile First
+   ============================================ */
+
+/* ===== استيراد خطوط Google Fonts العربية ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+
+/* ============================================
+   متغيرات الألوان (CSS Variables)
+   ============================================ */
+:root {
+    /* الألوان الأساسية - أخضر زمردي فاخر */
+    --matjari-primary: #047857;       /* emerald-700 */
+    --matjari-primary-hover: #065f46; /* emerald-800 */
+    --matjari-primary-light: #d1fae5; /* emerald-100 */
+    --matjari-primary-lighter: #ecfdf5; /* emerald-50 */
+
+    /* الذهبي للأزرار المميزة */
+    --matjari-gold: #d4a574;
+    --matjari-gold-hover: #b8895d;
+    --matjari-gold-light: #f5e6d3;
+
+    /* الأسود والرمادي */
+    --matjari-dark: #0f172a;          /* slate-900 */
+    --matjari-gray-900: #111827;
+    --matjari-gray-800: #1f2937;
+    --matjari-gray-700: #374151;
+    --matjari-gray-600: #4b5563;
+    --matjari-gray-500: #6b7280;
+    --matjari-gray-400: #9ca3af;
+    --matjari-gray-300: #d1d5db;
+    --matjari-gray-200: #e5e7eb;
+    --matjari-gray-100: #f3f4f6;
+    --matjari-gray-50: #f9fafb;
+
+    /* الأبيض */
+    --matjari-white: #ffffff;
+    --matjari-bg: #fafafa;
+
+    /* ألوان الحالات */
+    --matjari-success: #10b981;
+    --matjari-success-light: #d1fae5;
+    --matjari-warning: #f59e0b;
+    --matjari-warning-light: #fef3c7;
+    --matjari-danger: #ef4444;
+    --matjari-danger-light: #fee2e2;
+    --matjari-info: #3b82f6;
+    --matjari-info-light: #dbeafe;
+
+    /* ألوان حالات الطلب */
+    --status-pending: #f59e0b;        /* قيد الانتظار */
+    --status-processing: #3b82f6;     /* قيد التجهيز */
+    --status-shipped: #8b5cf6;        /* تم الشحن */
+    --status-completed: #10b981;      /* مكتمل */
+    --status-cancelled: #ef4444;      /* ملغي */
+    --status-paid: #10b981;           /* مدفوع */
+    --status-unpaid: #6b7280;         /* غير مدفوع */
+    --status-pending-review: #f59e0b; /* بانتظار المراجعة */
+
+    /* الظلال */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* الزوايا المدورة */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* الخطوط */
+    --font-arabic: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    --font-display: 'Cairo', 'Tajawal', sans-serif;
+}
+
+/* ============================================
+   إعادة تهيئة عامة + RTL
+   ============================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    text-align: right;
+    background-color: var(--matjari-bg);
+    color: var(--matjari-gray-800);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+/* الأرقام بخط واضح */
+.numbers, code, pre, .digits {
+    font-family: 'Cairo', sans-serif;
+    font-feature-settings: 'tnum' on;
+    direction: ltr;
+    display: inline-block;
+}
+
+/* ============================================
+   العناوين
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--matjari-gray-900);
+    line-height: 1.4;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.875rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+}
+
+/* ============================================
+   الروابط
+   ============================================ */
+a {
+    color: var(--matjari-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--matjari-primary-hover);
+}
+
+/* ============================================
+   الأزرار
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-arabic);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1.5;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 0.875rem 1.75rem;
+    font-size: 1.05rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* أنواع الأزرار */
+.btn-primary {
+    background-color: var(--matjari-primary);
+    color: white;
+    border-color: var(--matjari-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--matjari-primary-hover);
+    border-color: var(--matjari-primary-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gold {
+    background-color: var(--matjari-gold);
+    color: white;
+    border-color: var(--matjari-gold);
+}
+
+.btn-gold:hover {
+    background-color: var(--matjari-gold-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--matjari-primary);
+    border-color: var(--matjari-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--matjari-primary);
+    color: white;
+}
+
+.btn-dark {
+    background-color: var(--matjari-dark);
+    color: white;
+    border-color: var(--matjari-dark);
+}
+
+.btn-dark:hover {
+    background-color: var(--matjari-gray-800);
+    color: white;
+}
+
+.btn-success { background-color: var(--matjari-success); color: white; border-color: var(--matjari-success); }
+.btn-warning { background-color: var(--matjari-warning); color: white; border-color: var(--matjari-warning); }
+.btn-danger { background-color: var(--matjari-danger); color: white; border-color: var(--matjari-danger); }
+
+/* زر واتساب */
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    border-color: #25D366;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebd5b;
+    color: white;
+}
+
+/* زر واتساب عائم */
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 56px;
+    height: 56px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: var(--shadow-xl);
+    z-index: 1000;
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+/* ============================================
+   النماذج (Forms)
+   ============================================ */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--matjari-gray-700);
+    font-size: 0.95rem;
+}
+
+.form-label .required {
+    color: var(--matjari-danger);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    font-family: var(--font-arabic);
+    font-size: 0.95rem;
+    color: var(--matjari-gray-900);
+    background-color: white;
+    border: 1px solid var(--matjari-gray-300);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+    text-align: right;
+    direction: rtl;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--matjari-primary);
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
+}
+
+.form-control.is-invalid {
+    border-color: var(--matjari-danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form-text {
+    margin-top: 0.375rem;
+    font-size: 0.825rem;
+    color: var(--matjari-gray-500);
+}
+
+.invalid-feedback {
+    margin-top: 0.375rem;
+    font-size: 0.85rem;
+    color: var(--matjari-danger);
+}
+
+/* للحقول الرقمية والإيميل بالإنجليزية */
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+    direction: ltr;
+    text-align: right;
+}
+
+/* ============================================
+   البطاقات (Cards)
+   ============================================ */
+.card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--matjari-gray-200);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-header {
+    padding: 1rem 1.5rem;
+    background-color: var(--matjari-gray-50);
+    border-bottom: 1px solid var(--matjari-gray-200);
+}
+
+.card-footer {
+    padding: 1rem 1.5rem;
+    background-color: var(--matjari-gray-50);
+    border-top: 1px solid var(--matjari-gray-200);
+}
+
+.card-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ============================================
+   بطاقة المنتج
+   ============================================ */
+.product-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid var(--matjari-gray-200);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--matjari-primary-light);
+}
+
+.product-card-image {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background-color: var(--matjari-gray-100);
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card-image img {
+    transform: scale(1.05);
+}
+
+.product-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--matjari-danger);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.product-card-badge.featured {
+    background-color: var(--matjari-gold);
+}
+
+.product-card-badge.new {
+    background-color: var(--matjari-info);
+}
+
+.product-card-body {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--matjari-gray-900);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.5em;
+}
+
+.product-card-title a {
+    color: inherit;
+}
+
+.product-card-title a:hover {
+    color: var(--matjari-primary);
+}
+
+.product-card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: auto;
+    margin-bottom: 0.75rem;
+}
+
+.product-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--matjari-primary);
+}
+
+.product-price-old {
+    font-size: 0.95rem;
+    color: var(--matjari-gray-400);
+    text-decoration: line-through;
+}
+
+.product-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem;
+}
+
+.product-card-actions .btn {
+    flex: 1;
+    font-size: 0.825rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ============================================
+   شارات الحالة (Status Badges)
+   ============================================ */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-pending     { background-color: var(--matjari-warning-light); color: var(--matjari-warning); }
+.badge-processing  { background-color: var(--matjari-info-light); color: var(--matjari-info); }
+.badge-shipped     { background-color: #ede9fe; color: #7c3aed; }
+.badge-completed   { background-color: var(--matjari-success-light); color: var(--matjari-success); }
+.badge-cancelled   { background-color: var(--matjari-danger-light); color: var(--matjari-danger); }
+.badge-paid        { background-color: var(--matjari-success-light); color: var(--matjari-success); }
+.badge-unpaid      { background-color: var(--matjari-gray-200); color: var(--matjari-gray-700); }
+.badge-pending-review { background-color: var(--matjari-warning-light); color: var(--matjari-warning); }
+
+/* نقطة دائرية بجانب الشارة */
+.badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* ============================================
+   الجداول
+   ============================================ */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--matjari-gray-200);
+}
+
+.table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background-color: var(--matjari-gray-50);
+}
+
+.table th {
+    padding: 0.875rem 1rem;
+    text-align: right;
+    font-weight: 700;
+    color: var(--matjari-gray-700);
+    font-size: 0.825rem;
+    text-transform: none;
+    border-bottom: 2px solid var(--matjari-gray-200);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 0.875rem 1rem;
+    color: var(--matjari-gray-800);
+    border-bottom: 1px solid var(--matjari-gray-100);
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: var(--matjari-gray-50);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   التنبيهات
+   ============================================ */
+.alert {
+    padding: 0.875rem 1.25rem;
+    border-radius: var(--radius-md);
+    border-right: 4px solid;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+}
+
+.alert-success {
+    background-color: var(--matjari-success-light);
+    border-color: var(--matjari-success);
+    color: #064e3b;
+}
+
+.alert-warning {
+    background-color: var(--matjari-warning-light);
+    border-color: var(--matjari-warning);
+    color: #78350f;
+}
+
+.alert-danger {
+    background-color: var(--matjari-danger-light);
+    border-color: var(--matjari-danger);
+    color: #7f1d1d;
+}
+
+.alert-info {
+    background-color: var(--matjari-info-light);
+    border-color: var(--matjari-info);
+    color: #1e3a8a;
+}
+
+/* ============================================
+   Navbar (شريط التنقل)
+   ============================================ */
+.matjari-navbar {
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--matjari-gray-200);
+}
+
+.matjari-navbar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--matjari-primary);
+}
+
+.matjari-navbar .navbar-brand img {
+    height: 40px;
+    width: auto;
+}
+
+/* ============================================
+   شبكات Grid مرنة
+   ============================================ */
+.grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.grid-cols-1 { grid-template-columns: 1fr; }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (min-width: 640px) {
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .sm\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .sm\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .md\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .lg\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ============================================
+   المساعدات (Utilities)
+   ============================================ */
+.text-primary { color: var(--matjari-primary) !important; }
+.text-gold { color: var(--matjari-gold) !important; }
+.text-success { color: var(--matjari-success) !important; }
+.text-warning { color: var(--matjari-warning) !important; }
+.text-danger { color: var(--matjari-danger) !important; }
+.text-muted { color: var(--matjari-gray-500) !important; }
+
+.bg-primary { background-color: var(--matjari-primary) !important; color: white; }
+.bg-gold { background-color: var(--matjari-gold) !important; color: white; }
+.bg-light { background-color: var(--matjari-gray-50) !important; }
+.bg-white { background-color: white !important; }
+
+/* ============================================
+   تعديلات RTL مهمة
+   ============================================ */
+
+/* اتجاه الأيقونات في RTL */
+.icon-rtl-flip {
+    transform: scaleX(-1);
+}
+
+/* الأسهم في RTL */
+[dir="rtl"] .arrow-prev::before { content: "←"; }
+[dir="rtl"] .arrow-next::before { content: "→"; }
+
+/* ترتيب flexbox للـ RTL */
+.flex { display: flex; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+/* ============================================
+   تنسيق العملة العراقية
+   ============================================ */
+.price-iqd {
+    font-weight: 700;
+    color: var(--matjari-primary);
+    direction: rtl;
+    unicode-bidi: embed;
+}
+
+.price-iqd::after {
+    content: ' د.ع';
+    font-size: 0.825em;
+    color: var(--matjari-gray-500);
+    font-weight: 500;
+    margin-right: 0.25rem;
+}
+
+/* ============================================
+   Loaders
+   ============================================ */
+.matjari-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--matjari-gray-200);
+    border-top-color: var(--matjari-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 640px) {
+    body { font-size: 14px; }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .whatsapp-float {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+        bottom: 16px;
+        left: 16px;
+    }
+}
+
+/* ============================================
+   طباعة الفاتورة (Print)
+   ============================================ */
+@media print {
+    body {
+        background: white;
+        font-size: 12pt;
+    }
+
+    .no-print,
+    .matjari-navbar,
+    .whatsapp-float,
+    footer,
+    .btn {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--matjari-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--matjari-gray-400);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--matjari-primary);
+}

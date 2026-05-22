@@ -1,0 +1,14 @@
+{
+    "name": "matjari/payment",
+    "description": "Matjari Payment - Iraqi payment methods (COD, ZainCash, Qi, Bank Transfer)",
+    "type": "package",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {"Matjari\\Payment\\": "src/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Matjari\\Payment\\Providers\\MatjariPaymentServiceProvider"]
+        }
+    }
+}
